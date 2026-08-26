@@ -162,6 +162,32 @@ function normalizeTranslationText(value) {
   return value.replace(/\s+/gu, " ").trim();
 }
 
+// PDF text extraction often inserts a newline at every visual line. Keep blank
+// lines as paragraph boundaries, but join ordinary wrapped lines back together.
+function normalizeReadingText(value) {
+  const normalized = String(value ?? "")
+    .replace(/\r\n?/gu, "\n")
+    .replace(/[\u00a0\t ]+/gu, " ")
+    .replace(/([\p{Script=Han}])[ \t\u00a0]+(?=[\p{Script=Han}])/gu, "$1")
+    .trim();
+  if (!normalized) return "";
+
+  const paragraphs = normalized.split(/\n[ \t]*\n+/gu);
+  return paragraphs
+    .map((paragraph) => {
+      const lines = paragraph.split("\n").map((line) => line.trim()).filter(Boolean);
+      return lines.reduce((joined, line, index) => {
+        if (index === 0) return line;
+        const previousChar = Array.from(joined).at(-1) || "";
+        const nextChar = Array.from(line)[0] || "";
+        const latinWordBoundary = /[A-Za-z0-9]$/u.test(previousChar) && /^[A-Za-z0-9]/u.test(nextChar);
+        return `${joined}${latinWordBoundary ? " " : ""}${line}`;
+      }, "");
+    })
+    .filter(Boolean)
+    .join("\n\n");
+}
+
 function translationKey(value, source, target) {
   return `${source}|${target}|${normalizeTranslationText(value)}`;
 }
@@ -922,7 +948,7 @@ function hideHoverPinyin() {
 }
 
 async function startTextReading(value) {
-  const text = value.trim();
+  const text = normalizeReadingText(value);
   if (!text) return;
   state.text = text;
   state.selectedSpan = null;
