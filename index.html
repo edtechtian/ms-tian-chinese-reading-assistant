@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>超棒的Ms.Tian中文阅读助手 / Ms. Tian’s Awesome Chinese Reading Assistant</title>
+    <meta name="description" content="超棒的Ms.Tian中文阅读助手 / Ms. Tian’s Awesome Chinese Reading Assistant：粘贴中文，点击文字查看拼音，框选内容查看英文翻译；开启日语开关后可查看日语。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-lockup">
+          <div class="brand-mark"><span>中</span></div>
+          <div>
+            <p class="brand-name">超棒的Ms.Tian中文阅读助手 <span class="ui-en">/ Ms. Tian’s Awesome Chinese Reading Assistant</span><span class="ui-ja"> / 中文読書アシスタント</span></p>
+            <p class="brand-tagline">清晰阅读 <span class="ui-en">/ Clear reading</span><span class="ui-ja"> / クリアな読書</span></p>
+          </div>
+        </div>
+        <div class="sidebar-rule"></div>
+        <section class="sidebar-section">
+          <div class="section-label-row"><span class="section-label">当前阅读 <span class="ui-en">/ CURRENT READING</span><span class="ui-ja"> / 現在の読書</span></span><span class="file-state" id="file-state">未开始 / Not started</span></div>
+          <div class="document-card is-empty" id="document-card">
+            <div class="document-icon"><i data-lucide="book-open"></i></div>
+            <div class="document-copy"><strong id="document-name">等待粘贴中文 <span class="ui-en">/ Paste text to begin</span><span class="ui-ja"> / 中国語を貼り付けて開始</span></strong><span id="document-meta">支持中文、英文和日语 <span class="ui-en">/ Chinese, English, and Japanese</span><span class="ui-ja"> / 中国語・英語・日本語</span></span></div>
+            <button class="icon-button subtle" id="clear-document" aria-label="关闭当前文本 / Close text" title="关闭当前文本 / Close text" hidden><i data-lucide="x"></i></button>
+          </div>
+        </section>
+        <section class="sidebar-section sidebar-help">
+          <div class="help-icon"><i data-lucide="mouse-pointer-2"></i></div>
+          <div><p class="help-title">点字看拼音 · 框选翻译 <span class="ui-en">/ Tap for pinyin · Select to translate</span><span class="ui-ja"> / タップでピンイン · 選択して翻訳</span></p><p class="help-copy">点击文字看拼音，框选一句看翻译；悬停词语可同步高亮。 <span class="ui-en">/ Tap a character for pinyin, select a sentence for translation, and hover to link words.</span><span class="ui-ja"> / 文字をタップしてピンイン、文を選択して翻訳、語句にカーソルを合わせて連動。</span></p></div>
+        </section>
+        <div class="sidebar-bottom"><div class="privacy-note"><i data-lucide="shield-check"></i><span>仅发送选中的原文 <span class="ui-en">/ Only selected text is sent</span><span class="ui-ja"> / 選択した原文のみ送信</span></span></div><span class="version">v1.0</span></div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-title"><span class="eyebrow">阅读 / 拼音 / 翻译 <span class="ui-en">/ READ / PINYIN / TRANSLATE</span><span class="ui-ja"> / 読む / ピンイン / 翻訳</span></span><h1 id="view-title">超棒的Ms.Tian中文阅读助手 <span class="ui-en">/ Ms. Tian’s Awesome Chinese Reading Assistant</span><span class="ui-ja"> / 中文読書アシスタント</span></h1></div>
+          <div class="topbar-actions">
+            <button class="language-toggle is-off" id="japanese-toggle" type="button" role="switch" aria-checked="false" aria-label="开启日语翻译 / Turn on Japanese translation" title="开启日语显示 / Turn on Japanese"><span class="japanese-mini-label">日本語</span><span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span></button>
+            <button class="secondary-button" id="open-text-dialog" type="button" aria-label="粘贴文本 / Paste text" title="粘贴文本 / Paste text"><i data-lucide="clipboard-paste"></i><span>粘贴文本 <span class="ui-en">/ Paste</span><span class="ui-ja"> / 貼り付け</span></span></button>
+            <button class="icon-button toolbar-button" id="theme-toggle" aria-label="切换阅读背景 / Change reading theme" title="切换阅读背景 / Change reading theme"><i data-lucide="sun-medium"></i></button>
+          </div>
+        </header>
+
+        <section class="empty-state assistant-empty" id="empty-state">
+          <div class="empty-intro"><span class="eyebrow">安静阅读 <span class="ui-en">/ A QUIET PLACE TO READ</span><span class="ui-ja"> / 静かな読書</span></span><h2><span class="hero-copy-zh">让每一个字<br /><em>都读得更明白。</em></span><span class="hero-copy-en">Read every character<br /><em>with clarity.</em></span><span class="hero-copy-ja ui-ja">一文字ずつ<br /><em>もっとわかりやすく。</em></span></h2><p>粘贴中文，点字看拼音，选句看翻译。<span class="ui-en"> / Paste Chinese, tap for pinyin, and select a sentence to translate.</span><span class="ui-ja"> / 中国語を貼り付け、ピンインを見て、文を選択して翻訳。</span></p></div>
+          <section class="text-paste-panel text-entry-home" aria-labelledby="text-paste-title">
+            <div class="text-paste-heading"><div><strong id="text-paste-title">粘贴中文 <span class="ui-en">/ Paste Chinese</span><span class="ui-ja"> / 中国語を貼り付ける</span></strong><span>课文、故事或任意内容 <span class="ui-en">/ A lesson, story, or anything</span><span class="ui-ja"> / 文章・物語・自由なテキスト</span></span></div><span class="text-count" id="quick-text-count">0 字 / 0 characters</span></div>
+            <textarea id="quick-text-input" placeholder="把中文粘贴到这里…… / Paste Chinese here…" aria-label="要阅读的中文文本 / Chinese text to read"></textarea>
+            <button class="primary-button text-start-button" id="quick-text-start" type="button" disabled><i data-lucide="book-open"></i><span>开始阅读 <span class="ui-en">/ Start reading</span><span class="ui-ja"> / 読み始める</span></span></button>
+          </section>
+          <div class="feature-row"><div class="feature-item"><span class="feature-number">01</span><span>逐字注音 <span class="ui-en">/ Pinyin</span><span class="ui-ja"> / ピンイン</span><br /><b>拼音在文字上方 <span class="ui-en">/ Above each word</span><span class="ui-ja"> / 文字の上に表示</span></b></span></div><div class="feature-item"><span class="feature-number">02</span><span>框选翻译 <span class="ui-en">/ Translate</span><span class="ui-ja"> / 翻訳</span><br /><b>英文与日语随选出现 <span class="ui-en">/ English and Japanese on demand</span><span class="ui-ja"> / 英語と日本語を表示</span></b></span></div><div class="feature-item"><span class="feature-number">03</span><span>三语联动 <span class="ui-en">/ Link words</span><span class="ui-ja"> / 3言語リンク</span><br /><b>悬停即可高亮 <span class="ui-en">/ Hover to highlight</span><span class="ui-ja"> / ホバーでハイライト</span></b></span></div></div>
+        </section>
+
+        <section class="reader" id="reader" hidden>
+          <div class="reader-toolbar text-reader-toolbar" id="text-toolbar">
+            <div class="reader-toolbar-left"><button class="text-control" id="edit-text" type="button" aria-label="编辑文本 / Edit text" title="编辑文本 / Edit text"><i data-lucide="pencil"></i><span>编辑文本 <span class="ui-en">/ Edit text</span><span class="ui-ja"> / テキストを編集</span></span></button><span class="toolbar-divider"></span><span class="text-reader-count" id="text-reader-count">0 个汉字 / 0 Chinese characters</span></div>
+            <div class="reader-toolbar-right"><button class="toolbar-control" id="text-size-down" aria-label="减小文字 / Smaller text" title="减小文字 / Smaller text"><i data-lucide="minus"></i></button><span class="zoom-value" id="text-size-value">26px</span><button class="toolbar-control" id="text-size-up" aria-label="放大文字 / Larger text" title="放大文字 / Larger text"><i data-lucide="plus"></i></button></div>
+          </div>
+          <div class="reader-stage is-text-reader" id="reader-stage">
+            <div class="pages" id="pages"></div>
+            <div class="pinyin-popover" id="pinyin-popover" hidden><div class="popover-tip"></div><div class="popover-label">拼音提醒 <span class="ui-en">/ PINYIN</span><span class="ui-ja"> / ピンイン</span></div><div class="popover-body"><span class="popover-char" id="popover-char">字</span><span class="popover-pinyin" id="popover-pinyin">zì</span></div><div class="popover-foot" id="popover-foot">点击其他文字继续阅读 <span class="ui-en">/ Click another character</span><span class="ui-ja"> / 別の文字をクリック</span></div></div>
+            <div class="translation-popover" id="translation-popover" hidden>
+              <div class="translation-heading"><div><span class="translation-kicker">选中翻译 <span class="ui-en">/ SELECTED LINE</span><span class="ui-ja"> / 選択した文</span></span><strong>读懂这一句 <span class="ui-en">/ Understand this line</span><span class="ui-ja"> / この文を読む</span></strong></div><button class="icon-button translation-close" id="translation-close" type="button" aria-label="关闭翻译 / Close translation" title="关闭翻译 / Close translation"><i data-lucide="x"></i></button></div>
+              <div class="translation-source" id="translation-source"><span class="translation-source-pinyin" id="translation-source-pinyin" hidden></span></div>
+              <div class="translation-warning" id="translation-warning" hidden role="status"></div>
+              <div class="translation-row" data-translation-lang="en"><span class="translation-label">英语 <span class="ui-en">/ EN</span><span class="ui-ja"> / 英語</span></span><span class="translation-value" id="translation-en">正在翻译…</span></div>
+              <div class="translation-row" data-translation-lang="ja"><span class="translation-label">日语 <span class="ui-en">/ JA</span><span class="ui-ja"> / 日本語</span></span><span class="translation-value" id="translation-ja">正在翻译…</span></div>
+              <div class="translation-note" id="translation-note">停留在任意词上，三种语言会同步高亮 <span class="ui-en">/ Hover a word to link all languages</span><span class="ui-ja"> / 語句にカーソルを合わせると連動</span></div>
+            </div>
+          </div>
+        </section>
+        <footer class="main-footer"><span>超棒的Ms.Tian中文阅读助手 / Read with one more voice <span class="ui-ja"> / もう一つの声で読む</span></span><span class="footer-dot"></span><span id="footer-status">准备就绪 / Ready</span></footer>
+      </main>
+    </div>
+
+    <dialog class="text-dialog" id="text-dialog"><form class="text-dialog-form" id="text-dialog-form"><div class="dialog-heading"><div><span class="eyebrow">粘贴 / 阅读 <span class="ui-en">/ PASTE / READ</span><span class="ui-ja"> / 貼り付け / 読む</span></span><h2>粘贴中文 <span class="ui-en">/ Paste Chinese</span><span class="ui-ja"> / 中国語を貼り付ける</span></h2></div><button class="icon-button dialog-close" id="close-text-dialog" type="button" aria-label="关闭 / Close" title="关闭 / Close"><i data-lucide="x"></i></button></div><textarea id="dialog-text-input" placeholder="把中文粘贴到这里…… / Paste Chinese here…" aria-label="要阅读的中文文本 / Chinese text to read"></textarea><div class="dialog-actions"><span class="text-count" id="dialog-text-count">0 字 / 0 characters</span><button class="primary-button" id="dialog-text-start" type="submit" disabled><i data-lucide="book-open"></i><span>开始阅读 <span class="ui-en">/ Start reading</span><span class="ui-ja"> / 読み始める</span></span></button></div></form></dialog>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
