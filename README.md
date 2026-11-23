@@ -17,3 +17,4 @@ npm run dev
 ```
 
 然后打开 `http://localhost:4174`。
+公开链接： https://edtechtian.github.io/ms-tian-chinese-reading-assistant/ 
